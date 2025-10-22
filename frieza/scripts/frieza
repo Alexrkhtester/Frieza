@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# Set the path to the Frieza directory
+FRIEZA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Set the Python interpreter
+PYTHON_INTERPRETER="python3"
+
+# Add the Frieza directory to the Python path
+export PYTHONPATH="$FRIEZA_DIR:$PYTHONPATH"
+
+# Navigate to the Frieza directory
+cd "$FRIEZA_DIR"
+
+# Run the main script
+$PYTHON_INTERPRETER "$FRIEZA_DIR/scripts/main.py" "$@"
